@@ -1,0 +1,99 @@
+:root{
+  --bg1: #0f2027;
+  --bg2: #2c5364;
+  --accent: #00b4d8;
+  --card: #0f1720;
+  --glass: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#e9f2f7;
+  font-family: Inter, system-ui, Arial;
+  padding:24px;
+}
+
+.container{
+  width:100%;
+  max-width:680px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+  text-align:center;
+}
+
+h1{ margin:0 0 12px 0; font-size:20px; letter-spacing:0.4px }
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(9, minmax(30px, 44px));
+  gap:4px;
+  justify-content:center;
+  padding:10px;
+  margin:12px auto;
+  width:fit-content;
+  background:var(--glass);
+  border-radius:10px;
+}
+
+/* 9x9 cell style */
+.grid input{
+  width:100%;
+  aspect-ratio:1/1;
+  text-align:center;
+  font-size:18px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.06);
+  background: transparent;
+  color:inherit;
+  outline: none;
+  transition: transform .12s ease, box-shadow .12s;
+}
+
+/* Remove mobile number spinner issues by using text input */
+.grid input:focus{
+  transform:scale(1.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 0 3px rgba(0,180,216,0.12);
+}
+
+/* thicker borders for 3x3 boxes */
+.grid input:nth-child(3n) {
+  border-right: 2px solid rgba(255,255,255,0.08);
+}
+.grid input:nth-child(n+19):nth-child(-n+27),
+.grid input:nth-child(n+46):nth-child(-n+54) {
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+}
+
+/* small screens */
+@media (max-width:520px){
+  .grid{ gap:3px; padding:6px }
+  .grid{ grid-template-columns: repeat(9, minmax(24px, 32px)); }
+  .grid input{ font-size:14px }
+}
+
+.controls{ margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap }
+.btn{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition: transform .12s ease, background .12s;
+}
+.btn:hover{ transform: translateY(-3px) }
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent), #3b82f6);
+  color:#031025;
+  border:none;
+}
+.msg{ margin-top:12px; color:#bcd; font-size:13px }

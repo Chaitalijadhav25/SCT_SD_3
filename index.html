@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sudoku Solver</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Sudoku Solver</h1>
+
+    <div id="sudoku-grid" class="grid" aria-label="Sudoku grid"></div>
+
+    <div class="controls">
+      <button id="solve-btn" class="btn primary">Solve</button>
+      <button id="clear-btn" class="btn">Clear</button>
+      <button id="load-sample" class="btn">Load Sample</button>
+    </div>
+
+    <div id="msg" class="msg" aria-live="polite">Enter puzzle numbers (1–9) and click Solve.</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
